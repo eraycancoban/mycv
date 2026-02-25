@@ -2,16 +2,31 @@ import { useState, useEffect } from 'react';
 import { Download, Linkedin, Globe, Moon, Sun, Github } from 'lucide-react'; // Need lucide-react
 import Roller from './Roller'
 import DataPanel from './DataPanel'
-import cvFile from './assets/Eraycan CobanCV.pdf'
+import cvEng from './assets/EraycanCobanCVEng.pdf';
+import cvTr from './assets/EraycanCobanTr.pdf';
 import './App.css'
 
 export type Language = 'en' | 'tr';
 export type Theme = 'light' | 'dark';
 export type CategoryID = 'SYSTEM_INFO' | 'TECH_STACK' | 'PROJECT_LOGS' | 'OPERATIONAL_HISTORY' | 'ACADEMIC_RECORD';
 
+const getInitialTheme = (): Theme => {
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    return 'dark';
+  }
+  return 'light';
+};
+
+const getInitialLang = (): Language => {
+  if (typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('tr')) {
+    return 'tr';
+  }
+  return 'en';
+};
+
 function App() {
-  const [theme, setTheme] = useState<Theme>('dark');
-  const [lang, setLang] = useState<Language>('tr');
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [lang, setLang] = useState<Language>(getInitialLang);
   const [selectedCategory, setSelectedCategory] = useState<CategoryID>('SYSTEM_INFO');
 
   // Theme Sync
@@ -40,7 +55,7 @@ function App() {
           <a href="https://www.linkedin.com/in/eraycan-%C3%A7oban-a17460200/" target="_blank" rel="noopener noreferrer" className="cyber-btn icon-btn">
             <Linkedin size={18} />
           </a>
-          <a href={cvFile} download="Eraycan_Coban_CV.pdf" className="cyber-btn icon-btn outline">
+          <a href={lang === 'en' ? cvEng : cvTr} download={lang === 'en' ? "Eraycan_Coban_CV_Eng.pdf" : "Eraycan_Coban_CV_Tr.pdf"} className="cyber-btn icon-btn outline">
             <Download size={18} /> {lang === 'tr' ? 'CV İNDİR' : 'GET CV'}
           </a>
         </div>
