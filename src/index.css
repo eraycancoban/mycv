@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap');
+
+:root {
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --accent: #00FF41;
+  --accent-secondary: #008F11;
+  --accent-glow: rgba(0, 255, 65, 0.4);
+  --accent-transparent: rgba(0, 255, 65, 0.15);
+  --bg-primary: #050a08;
+  --bg-secondary: rgba(10, 30, 20, 0.8);
+  --panel-bg: rgba(0, 255, 65, 0.03);
+  --nav-bg: rgba(5, 10, 8, 0.85);
+  --text-primary: #bbf7d0;
+  --text-secondary: #4ade80;
+  --border-radius: 8px;
+}
+
+:root.light {
+  --accent: #0066ff;
+  --accent-secondary: #0077ff; /* Blue secondary */
+  --accent-glow: rgba(0, 102, 255, 0.4);
+  --accent-transparent: rgba(0, 102, 255, 0.15);
+  --bg-primary: #e6e9f0; /* Duller white with a hint of blue */
+  --bg-secondary: rgba(230, 235, 245, 0.9);
+  --panel-bg: rgba(0, 102, 255, 0.05);
+  --nav-bg: rgba(220, 225, 235, 0.85);
+  --text-primary: #2c3e50; /* Slightly darker/bluer text for contrast against duller bg */
+  --text-secondary: #34495e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  background-image: 
+    linear-gradient(var(--accent-transparent) 1px, transparent 1px),
+    linear-gradient(90deg, var(--accent-transparent) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', sans-serif;
+}
+
+a {
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: inherit;
+  transition: all 0.2s;
+}
+
+a:hover {
+  text-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* Glass Scrollbar */
+::-webkit-scrollbar { 
+  width: 6px; 
+  height: 6px; 
+}
+::-webkit-scrollbar-track { 
+  background: transparent; 
+}
+::-webkit-scrollbar-thumb { 
+  background: var(--accent-transparent); 
+  border-radius: 10px; 
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+::-webkit-scrollbar-thumb:hover { 
+  background: var(--accent-glow); 
+}

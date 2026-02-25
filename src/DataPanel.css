@@ -1,0 +1,129 @@
+/* DataPanel.css */
+.panel-container {
+  flex: 1;
+  width: 100%;
+  max-width: 700px;
+  height: calc(100vh - 120px);
+  max-height: 700px;
+  min-height: 400px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--accent-transparent);
+  border-radius: var(--border-radius);
+  padding: 2.5rem;
+  box-shadow: 0 0 20px var(--accent-transparent), inset 0 0 15px var(--accent-transparent);
+  color: var(--text-primary);
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .panel-container {
+    padding: 1.5rem;
+    height: auto;
+    max-height: 80vh;
+  }
+  
+  .spec-card {
+    padding: 1rem;
+  }
+}
+
+.panel-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.title-orbitron {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 8px var(--accent-glow);
+  border-bottom: 2px solid var(--accent-transparent);
+  padding-bottom: 0.8rem;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+
+.text-jetbrains {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.spec-card {
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--accent);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+
+.spec-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent-transparent), transparent);
+  transition: left 0.5s ease;
+}
+
+.spec-card:hover::after {
+  left: 100%;
+}
+
+.spec-card:hover {
+  background: var(--accent-transparent);
+  box-shadow: 5px 5px 0px var(--accent-transparent);
+  transform: translateX(6px) translateY(-2px);
+}
+
+.tech-bar-container {
+  margin-bottom: 1.2rem;
+}
+
+.tech-bar-title {
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 0 5px var(--accent-glow);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.interactive-card {
+  cursor: pointer;
+}
+
+.interactive-card::before {
+  content: '▼';
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.interactive-card.expanded::before {
+  transform: rotate(180deg);
+}
+
+.tech-badge {
+  background: var(--accent-transparent);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+}
